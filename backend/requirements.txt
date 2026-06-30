@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+bcrypt
+python-jose
+pydantic
+pydantic-settings
+python-multipart
+email-validator
+scikit-learn
+pandas
+joblib
+africastalking
+pymysql
+requests

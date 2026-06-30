@@ -1,0 +1,700 @@
+================================================================================
+  LIFELINE BDMS (BLOOD DONOR MANAGEMENT SYSTEM)
+  SYSTEM REQUIREMENTS SPECIFICATION DOCUMENT
+================================================================================
+
+  Document Version: 1.0
+  Date: June 2026
+  System Name: Lifeline BDMS (Blood Donor Management System)
+  Also Known As: Damu Salama (Swahili: "Safe Blood")
+  Target Region: Tanzania (with references to Ministry of Health, Dar es Salaam,
+                 Arusha, and regional/zonal hospital networks)
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+  1. PROJECT OVERVIEW
+  2. SYSTEM ARCHITECTURE & TECHNOLOGY STACK
+  3. USER ROLES & PERMISSIONS MATRIX
+  4. FUNCTIONAL REQUIREMENTS
+     4.1 Public / Landing Pages
+     4.2 Authentication & Registration
+     4.3 Blood Donor Portal
+     4.4 Lab Technician Portal
+     4.5 Lab Manager Portal
+     4.6 Zonal Command Officer Portal
+  5. NON-FUNCTIONAL REQUIREMENTS
+  6. MODULE/SCREEN SPECIFICATIONS
+  7. DATA MODEL & ENTITIES
+  8. ASSUMPTIONS, CONSTRAINTS & RISKS
+
+================================================================================
+1. PROJECT OVERVIEW
+================================================================================
+
+  1.1 Purpose
+  The Lifeline BDMS is a comprehensive digital platform designed to manage the
+  end-to-end blood donation lifecycle in Tanzania. The system connects blood
+  donors, laboratory technicians, laboratory managers, and zonal command
+  officers to ensure efficient collection, testing, storage, distribution, and
+  transfusion of blood products across regional hospital networks.
+
+  1.2 Scope
+  The system covers:
+  - Public-facing landing page and educational content
+  - Donor registration, scheduling, and self-service portal
+  - Lab result tracking (infectious disease screening, blood typing)
+  - Blood drive management and logistics
+  - Real-time blood inventory management
+  - Intrahospital and inter-regional blood unit transfers
+  - Blood reservation and fulfillment for medical procedures
+  - Operational reports and analytics
+  - AI-powered predictive demand forecasting
+  - Regional/zonal command oversight and facility performance monitoring
+
+  1.3 System Name Variations
+  - Product Name: Lifeline BDMS
+  - Technical Name: BDMS (Blood Donor Management System)
+  - Swahili Name: Damu Salama (used in public footer)
+
+  1.4 Contact / Development Team
+  - Sabina Mwango: sabinamwango@gmail.com
+  - Augustino Magnus: augustinomagnus@gmail.com
+  - Augustino Magnus: augustinomagnus@gmail.com
+
+  1.5 Governing Body
+  - Ministry of Health, Tanzania (referenced as moh.go.tz)
+
+================================================================================
+2. SYSTEM ARCHITECTURE & TECHNOLOGY STACK
+================================================================================
+
+  2.1 Frontend
+  - HTML5, CSS3, JavaScript (ES6+)
+  - Tailwind CSS (via CDN with custom theme configuration)
+  - Google Fonts: Outfit (headings), Inter (body text)
+  - Material Symbols Outlined (icon library)
+  - Responsive design with mobile-first breakpoints
+  - Dark mode support (Tailwind darkMode: "class")
+
+  2.2 Design System
+  - Color Palette: Primary red (#b70011, #dc2626), neutral greys, error reds
+  - Typography: Outfit for headlines, Inter for body/labels
+  - Glow effects: box-shadow with rgba(220,38,38,0.4) for emphasis
+  - Glassmorphism: backdrop-blur panels with semi-transparent backgrounds
+  - Bento grid layout patterns throughout dashboards
+
+  2.3 Current State
+  The system currently exists as a static HTML/CSS prototype with client-side
+  JavaScript for navigation (role-based login redirects). All data is mock/
+  placeholder data. No backend, database, or API integration exists yet.
+
+================================================================================
+3. USER ROLES & PERMISSIONS MATRIX
+================================================================================
+
+  ROLE                    | DOMAIN            | ACCESS LEVEL
+  ------------------------+-------------------+-----------------------------
+  Unauthenticated Visitor | Public            | Landing page, How It Works,
+                        |                   | Support/Help Center,
+                        |                   | Login, Registration
+  ------------------------+-------------------+-----------------------------
+  Blood Donor             | Donor Portal      | Dashboard, Donation History,
+                        |                   | Blood Requests (my requests),
+                        |                   | Notifications, Schedule
+                        |                   | Donation (via Blood Drives)
+  ------------------------+-------------------+-----------------------------
+  Lab Technician          | Lab Operations    | Dashboard, Blood Drives
+                        |                   | Management, Lab Results/
+                        |                   | Screening Queue, Inventory
+                        |                   | (read/write), Fulfillment,
+                        |                   | Reports (read)
+  ------------------------+-------------------+-----------------------------
+  Lab Manager             | Lab Administration| Dashboard (Overview),
+                        |                   | Donor Directory, Unit
+                        |                   | Transfers, Reservations,
+                        |                   | Reports & Analytics,
+                        |                   | Predictive AI Insights,
+                        |                   | Emergency Alerts
+  ------------------------+-------------------+-----------------------------
+  Zonal Command Officer   | Regional Command  | Regional Overview,
+                        |                   | Hospital Performance
+                        |                   | Monitoring, Zonal Transfers,
+                        |                   | Predictive Analytics,
+                        |                   | Regional Emergency Alerts
+  ------------------------+-------------------+-----------------------------
+
+================================================================================
+4. FUNCTIONAL REQUIREMENTS
+================================================================================
+
+  4.1 PUBLIC / LANDING PAGES
+  ------------------------------------------------------------------------
+
+  FR-1.01: LANDING PAGE (index.html)
+  - Display hero section with call-to-action: "Become a Donor" and "Login Here"
+  - Show urgent needs banner with animated pulse effect
+  - Display testimonials from community members (Swahili language)
+  - Navigation: How it Works, Community, Language selector, Donate Now button
+  - Footer: Contact emails, Ministry of Health link, copyright
+  - Fade-in scroll animation on content sections
+
+  FR-1.02: HOW IT WORKS (how-it-works.html)
+  - Explain the blood donation journey in 4 steps (Donation, Lab Testing,
+    Storage & Logistics, Transfusion)
+  - Display live impact statistics (lives impacted, hospitals supplied,
+    registered donors) with animated counters
+  - Blood type compatibility chart (universal donor, recipient, etc.)
+  - Community stories/testimonials (recipient and donor stories)
+  - Tanzanian context (Arusha, Dar es Salaam references)
+
+  FR-1.03: SUPPORT / HELP CENTER (support.html)
+  - Knowledge base search functionality
+  - Help categories: Donor FAQs, Hospital Portal, Logistics, Technical Support
+  - Featured articles list
+  - Support ticket submission form (Name, Email, Topic, Description)
+  - Emergency contact banner with zonal command emergency line
+
+  4.2 AUTHENTICATION & REGISTRATION
+  ------------------------------------------------------------------------
+
+  FR-2.01: USER REGISTRATION (register.html)
+  - Register with Full Name, Email, Password
+  - Select role during registration: Blood Donor, Lab Manager,
+    Lab Technician, Zonal Officer
+  - Form validation on all fields
+  - Link to login page for existing users
+  - Branding panel with medical imagery
+
+  FR-2.02: USER LOGIN (login.html)
+  - Login with Email and Password
+  - Role selection dropdown (for demo purposes)
+  - "Forgot Password?" link
+  - Link to registration page
+  - Role-based redirect: after login, redirect to role-specific dashboard
+  - Left branding panel with medical imagery
+
+  4.3 BLOOD DONOR PORTAL
+  ------------------------------------------------------------------------
+
+  FR-3.01: DONOR DASHBOARD (donor-dashboard.html)
+  - Display donor greeting and status
+  - Show donor level/badge (e.g., Gold Donor)
+  - Display blood type with badge
+  - Key statistics: Total Donations, Lives Saved (Est.), Total Units
+  - Eligibility status: next eligible date, weight check, last donation date
+  - Nearest donation center with distance
+  - "Schedule Now" call-to-action button
+  - Sidebar navigation: Dashboard, History, Requests, Notifications
+  - Mobile bottom navigation bar
+
+  FR-3.02: DONATION HISTORY (donor-history.html)
+  - Summary cards: Lifetime Donations, Last Donation Date,
+    Next Eligible Donation Date
+  - Detailed donation history table with columns:
+    Date, Location, Donation Type, Units, Status, Actions
+  - Export to PDF functionality
+  - Pagination for history entries
+
+  FR-3.03: BLOOD REQUESTS (donor-requests.html)
+  - View active blood requests (for self or family members)
+  - Request progress tracking (units secured vs needed)
+  - "New Request" button to initiate a blood request
+  - Urgent needs nearby section with critical shortage alerts
+  - Eligibility info: next eligible date display
+  - Request status indicators: Finding Donors, Fulfilled
+
+  FR-3.04: DONOR NOTIFICATIONS (donor-notifications.html)
+  - List of notifications with read/unread states
+  - Notification types: eligibility alerts, urgent blood drives nearby,
+    donation analysis results, blood dispatch notifications
+  - "Mark as Read" and "Clear All" actions
+  - "Load Older Notifications" pagination
+  - Action buttons within notifications (Schedule Now, View Location)
+
+  FR-3.05: SCHEDULE DONATION
+  - Accessible from blood-drives.html (viewable to donors)
+  - View active, scheduled, and completed blood drives
+  - Register for a specific drive
+  - (Note: Donors can view drives but core drive management is
+    a lab function)
+
+  4.4 LAB TECHNICIAN PORTAL
+  ------------------------------------------------------------------------
+
+  FR-4.01: TECHNICIAN DASHBOARD (lab-technician-dashboard.html)
+  - Overview KPIs: Total Screened Units, Total Unscreened Units,
+    Total Donations Today
+  - Inventory levels summary: Whole Blood, Red Cells, Platelets, Plasma
+  - Pending Lab Results queue (table with Bag Serial, Collection Date,
+    Blood Type, Enter Results action)
+  - New Collection form: Donor Name, Date, Phone, Location/Drive ID,
+    Blood Bag Serial Number, Blood Group, Rh Factor
+  - "Emergency Dispatch" button in sidebar
+  - Search donors or bags functionality
+
+  FR-4.02: BLOOD DRIVES MANAGEMENT (blood-drives.html)
+  - View all blood drives with status filters (All, Active, Scheduled,
+    Completed)
+  - Drive cards showing: location, date/time, coordinator, collection
+    progress (target vs collected units), donor registrations
+  - "Create New Drive" button
+  - Export functionality
+  - Date range filter and sorting
+
+  FR-4.03: LAB RESULTS / SCREENING QUEUE (lab-results-queue.html)
+  - Queue of blood units pending screening
+  - View unit details: Bag Serial, Collection Date, Donor ID, Preliminary
+    Blood Type
+  - Data entry form for infectious disease screening:
+    HIV 1/2 Antibodies, Hepatitis B (HBsAg), Hepatitis C (Anti-HCV),
+    Syphilis (RPR) - each with Negative/Reactive selection
+  - ABO/Rh confirmation form (Blood Group, Rh Factor)
+  - Technician Notes field
+  - Save Draft and Certify Results actions
+  - Tabs: Pending Screening, History
+  - Filter and sort options
+
+  FR-4.04: BLOOD INVENTORY (inventory.html)
+  - Stock by component cards: Whole Blood, Red Cells, Platelets, Plasma
+    (with quantity and status indicators)
+  - Critical expiration alerts (units expiring within hours)
+  - Blood type availability table (by type: O+, O-, A+, B+)
+    with component breakdowns
+  - Status indicators: Adequate, Low Stock, Critical Shortage, Optimal
+  - Search by Unit ID
+  - Dispatch Unit action
+  - Filter controls
+
+  FR-4.05: RESERVATION FULFILLMENT (lab-technician-fulfillment.html)
+  - View active fulfillment reservation details
+  - Reservation info: procedure type, patient ID, location,
+    requesting physician, required blood type and quantity
+  - Barcode scanner interface for scanning blood units
+  - Matching inventory list for the required blood type
+  - Fulfillment tray showing assigned units vs required
+  - "Fulfill & Dispatch" and "Save as Draft" actions
+  - Manual entry fallback for barcode scanning
+
+  4.5 LAB MANAGER PORTAL
+  ------------------------------------------------------------------------
+
+  FR-5.01: MANAGER DASHBOARD / OVERVIEW (lab-manager-dashboard.html)
+  - KPI cards: Current Inventory (units), Pending Transfers,
+    Total Donors
+  - Active Transfers list (inbound/outbound) with:
+    blood type, urgency level, origin/destination,
+    quantity, Approve/Decline actions
+  - Emergency Outreach section:
+    target group selector and bulk SMS alert dispatch
+  - 30-Day Demand Forecast preview (chart)
+  - Recent Donor Activity table with:
+    Donor Name, Blood Type, Last Donation, Status, Action
+  - Generate Report button
+  - Emergency Alert button in sidebar
+
+  FR-5.02: DONOR DIRECTORY (lab-manager-donors.html)
+  - Summary stats: Total Registered Donors, Eligible Today,
+    New Registrations (this month)
+  - Searchable, filterable donor table:
+    Donor ID, Name & Contact, Blood Group, Eligibility Status,
+    Last Donation, Actions (View Profile, Send Notification,
+    Donation History)
+  - Filters: Blood Group dropdown, Eligibility Status dropdown
+  - Export List and Register Donor actions
+  - Pagination with 14,285+ records
+
+  FR-5.03: UNIT TRANSFERS (lab-manager-transfers.html)
+  - View toggle: Outbound / Inbound
+  - Transfer cards showing:
+    transfer ID, blood type, quantity, origin/destination,
+    status (In Transit, Pending Approval, Received),
+    ETA, Approve/Decline actions
+  - Critical shortage banner for O- Negative
+  - Network hub map with animated pins
+  - Network inventory stats grid
+  - Status filter dropdown
+
+  FR-5.04: BLOOD RESERVATIONS (lab-manager-reservations.html)
+  - Summary cards: Pending Approvals, Units Reserved Today,
+    Critical Shortage warning
+  - Reservations table: Patient/ID, Procedure, Blood Details,
+    Date & Time, Status, Actions
+  - "New Reservation" modal with fields:
+    Patient Name, Hospital/Patient ID, Procedure Type,
+    Priority Level (Standard/High/Emergency),
+    Blood Type Required (chip selectors), Quantity,
+    Procedure Date and Time
+  - Search by Patient ID
+
+  FR-5.05: REPORTS & ANALYTICS (lab-manager-reports.html)
+  - Date range selector with CSV/PDF export
+  - Top KPIs: Hospital Efficiency Score, Total Units Processed,
+    Critical Shortages with animated alerts
+  - Donation Volume Trends chart (weekly bar chart)
+  - Blood Type Distribution chart
+  - Staff Performance table: Technician Name, ID,
+    Units Processed, Error Rate (with progress bar), Status
+  - Search staff functionality
+
+  FR-5.06: PREDICTIVE AI INSIGHTS (lab-manager-insights.html)
+  - AI Forecast Engine status indicator and confidence score
+  - 30-Day Demand Forecast by blood type (predicted vs inventory)
+  - Risk Analysis & Alerts: high-risk shortage projections,
+    upcoming trend factors (holidays, flu spikes)
+  - AI Recommended Actions with "Execute" and "Draft Message"
+    buttons
+  - High-Probability Donors table:
+    Donor Name, Blood Type, Response Probability, Call action
+
+  4.6 ZONAL COMMAND OFFICER PORTAL
+  ------------------------------------------------------------------------
+
+  FR-6.01: REGIONAL OVERVIEW (zonal-overview.html)
+  - KPIs: Total Regional Inventory, Active Hospital Alerts,
+    Pending Zonal Transfers, Regional Donor Growth
+  - Donor Distribution Map with blood type filter chips
+  - 14-Day Demand Forecast chart (supply vs demand)
+  - Hospital Status list: facility name, status (CRITICAL/LOW/
+    STABLE), inventory %, efficiency score
+  - Issue Regional Alert and Request Zonal Transfer actions
+  - Add Hospital Tracking functionality
+
+  FR-6.02: HOSPITAL PERFORMANCE (zonal-performance.html)
+  - Filters: Sub-Region dropdown, Status dropdown
+  - Top Metrics: Avg Efficiency, Overall Utilization,
+    Critical Inventory facilities count
+  - Facility performance cards: facility name, district,
+    ID, status badge, efficiency %, utilization rate,
+    blood shortage indicators
+  - Compare Facilities option
+
+  FR-6.03: ZONAL TRANSFERS (zonal-transfers.html)
+  - Metrics: Active Shipments, Pending National Requests,
+    Completed (24h)
+  - Live tracking of transfer shipments with:
+    transfer ID, blood type, quantity, route,
+    ETA with progress bar, urgency indicator
+  - Filter tabs: All, Urgent
+  - Initiate Regional Transfer action
+
+  FR-6.04: ZONAL PREDICTIVE ANALYTICS (zonal-insights.html)
+  - 90-Day Regional Supply vs Demand Forecast
+  - Critical Shortage Warning with deficit projections
+    by blood type (O-, A+, B-)
+  - AI Strategic Recommendations cards:
+    drive suggestions, supply shift proposals,
+    targeted donor campaigns
+  - Export Report functionality
+  - Analytics Engine v2.4 version indicator
+
+================================================================================
+5. NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+
+  5.1 PERFORMANCE
+  ------------------------------------------------------------------------
+  NFR-1: Page load time should be under 3 seconds on standard connections.
+  NFR-2: Dashboard pages should load KPIs and recent data within 2 seconds.
+  NFR-3: Search/filter operations (e.g., donor directory with 14,000+
+         records) should return results within 3 seconds.
+  NFR-4: The system should support at least 500 concurrent users during
+         peak donation drive periods.
+  NFR-5: AI prediction engine queries should return results within
+         5 seconds.
+
+  5.2 AVAILABILITY & RELIABILITY
+  ------------------------------------------------------------------------
+  NFR-6: System availability target: 99.5% uptime (excluding planned
+         maintenance).
+  NFR-7: The system should gracefully handle offline scenarios with
+         appropriate messaging.
+  NFR-8: Critical blood shortage alerts must be delivered with high
+         priority and reliability.
+
+  5.3 SECURITY
+  ------------------------------------------------------------------------
+  NFR-9: All user passwords must be hashed and stored securely (bcrypt
+         or equivalent).
+  NFR-10: Role-based access control (RBAC) must be enforced at both
+          frontend and API levels.
+  NFR-11: All data transmitted between client and server must use HTTPS
+          (TLS 1.2+).
+  NFR-12: User sessions should timeout after 30 minutes of inactivity.
+  NFR-13: Personal health information (PHI) must be handled in compliance
+          with applicable data protection regulations.
+  NFR-14: Audit logging must track all user actions for compliance and
+          traceability.
+
+  5.4 USABILITY
+  ------------------------------------------------------------------------
+  NFR-15: The system must be fully responsive and functional on desktop,
+          tablet, and mobile devices.
+  NFR-16: All forms must provide clear validation feedback to users.
+  NFR-17: The UI must follow consistent design patterns across all
+          modules (colors, typography, spacing, iconography).
+  NFR-18: Critical actions (e.g., certifying lab results, dispatching
+          blood) should have confirmation dialogs.
+  NFR-19: Error messages should be user-friendly and actionable.
+  NFR-20: Mobile bottom navigation should replicate key desktop sidebar
+          functions.
+
+  5.5 ACCESSIBILITY
+  ------------------------------------------------------------------------
+  NFR-21: The system should aim for WCAG 2.1 AA compliance.
+  NFR-22: Color contrast ratios must meet minimum accessibility standards.
+  NFR-23: All interactive elements should be keyboard navigable.
+
+  5.6 SCALABILITY
+  ------------------------------------------------------------------------
+  NFR-24: The system architecture should support horizontal scaling to
+          accommodate new regions and hospitals.
+  NFR-25: The database design should support future integration with
+          national health information systems.
+
+  5.7 MAINTAINABILITY
+  ------------------------------------------------------------------------
+  NFR-26: The codebase should follow modular component-based architecture
+          to enable independent development of modules.
+  NFR-27: API endpoints should follow RESTful conventions with consistent
+          naming patterns.
+  NFR-28: Documentation should be maintained for all API endpoints and
+          database schema.
+
+  5.8 COMPLIANCE
+  ------------------------------------------------------------------------
+  NFR-29: The system must comply with Tanzania Ministry of Health
+          regulations for blood transfusion services.
+  NFR-30: Data retention policies must align with medical record keeping
+          requirements (minimum 10 years for donation records).
+
+================================================================================
+6. MODULE/SCREEN SPECIFICATIONS
+================================================================================
+
+  MODULE                    | PAGES                        | ROUTE
+  --------------------------+------------------------------+------------------------
+  Public                    | Landing Page                 | index.html
+                            | How It Works                 | how-it-works.html
+                            | Support / Help Center        | support.html
+  --------------------------+------------------------------+------------------------
+  Authentication            | Login                        | login.html
+                            | Registration                 | register.html
+  --------------------------+------------------------------+------------------------
+  Donor Portal              | Dashboard                    | donor-dashboard.html
+                            | Donation History             | donor-history.html
+                            | Blood Requests               | donor-requests.html
+                            | Notifications                | donor-notifications.html
+  --------------------------+------------------------------+------------------------
+  Lab Operations            | Tech Dashboard               | lab-technician-dashboard.html
+                            | Blood Drives                 | blood-drives.html
+                            | Lab Results Queue            | lab-results-queue.html
+                            | Inventory                    | inventory.html
+                            | Fulfillment                  | lab-technician-fulfillment.html
+  --------------------------+------------------------------+------------------------
+  Lab Admin                 | Manager Dashboard            | lab-manager-dashboard.html
+                            | Donor Directory              | lab-manager-donors.html
+                            | Unit Transfers               | lab-manager-transfers.html
+                            | Reservations                 | lab-manager-reservations.html
+                            | Reports & Analytics          | lab-manager-reports.html
+                            | Predictive AI Insights       | lab-manager-insights.html
+  --------------------------+------------------------------+------------------------
+  Zonal Command             | Regional Overview            | zonal-overview.html
+                            | Hospital Performance         | zonal-performance.html
+                            | Zonal Transfers              | zonal-transfers.html
+                            | Zonal Predictive Analytics   | zonal-insights.html
+  --------------------------+------------------------------+------------------------
+  Total Pages: 24
+
+================================================================================
+7. DATA MODEL & ENTITIES
+================================================================================
+
+  7.1 CORE ENTITIES (Identified from UI Requirements)
+
+  USERS
+  - user_id (PK)
+  - full_name
+  - email (unique)
+  - password_hash
+  - role (enum: donor, lab_technician, lab_manager, zonal_officer)
+  - blood_type (nullable, for donors)
+  - rh_factor (nullable, for donors)
+  - phone
+  - profile_image_url
+  - created_at
+  - last_login
+
+  DONORS (extends USERS where role=donor)
+  - donor_id (PK, FK to users)
+  - donor_number (unique, e.g., D-4921)
+  - weight_kg
+  - eligibility_status (enum: eligible, deferred, pending_review)
+  - total_donations
+  - total_units
+  - lives_saved_estimated
+  - donor_level (e.g., Bronze, Silver, Gold)
+  - last_donation_date
+  - next_eligible_date
+
+  DONATION_RECORDS
+  - donation_id (PK)
+  - donor_id (FK)
+  - donation_date
+  - location
+  - donation_type (enum: whole_blood, plasma, platelets)
+  - units (quantity in ml)
+  - blood_bag_serial
+  - status (enum: success, deferred, in_progress)
+  - drive_id (FK, nullable)
+
+  BLOOD_DRIVES
+  - drive_id (PK)
+  - name
+  - location
+  - coordinator_name
+  - start_datetime
+  - end_datetime
+  - target_units
+  - collected_units
+  - status (enum: active, scheduled, completed)
+  - created_by (FK to users)
+
+  BLOOD_UNITS / INVENTORY
+  - unit_id (PK)
+  - bag_serial (unique)
+  - blood_type (enum: A+, A-, B+, B-, AB+, AB-, O+, O-)
+  - component (enum: whole_blood, red_cells, platelets, plasma)
+  - collection_date
+  - expiration_date
+  - volume_ml
+  - status (enum: unscreened, screened_available, dispatched, expired, discarded)
+  - drive_id (FK, nullable)
+  - donor_id (FK, nullable)
+  - screened_by (FK to users, nullable)
+  - screening_date (nullable)
+
+  LAB_RESULTS
+  - result_id (PK)
+  - unit_id (FK)
+  - tested_by (FK to users)
+  - test_date
+  - hiv_result (enum: negative, reactive, not_tested)
+  - hepatitis_b_result
+  - hepatitis_c_result
+  - syphilis_result
+  - confirmed_blood_group
+  - confirmed_rh_factor
+  - technician_notes
+  - certification_status (enum: draft, certified)
+  - certified_by (FK to users, nullable)
+  - certification_date (nullable)
+
+  TRANSFERS
+  - transfer_id (PK)
+  - transfer_number (unique, e.g., TRK-8924)
+  - type (enum: outbound, inbound)
+  - urgency (enum: routine, urgent, emergency)
+  - blood_type
+  - quantity_units
+  - origin_facility
+  - destination_facility
+  - status (enum: pending, in_transit, received, completed)
+  - requested_by (FK to users)
+  - approved_by (FK to users, nullable)
+  - eta
+  - created_at
+  - completed_at (nullable)
+
+  RESERVATIONS
+  - reservation_id (PK)
+  - patient_name
+  - patient_id
+  - procedure_type (enum: cardiac, orthopedic, trauma, transplant, other)
+  - priority (enum: standard, high, emergency)
+  - blood_type_required
+  - quantity_units
+  - procedure_date
+  - status (enum: pending, confirmed, fulfilled, cancelled)
+  - requested_by (FK to users)
+  - fulfilled_by (FK to users, nullable)
+
+  NOTIFICATIONS
+  - notification_id (PK)
+  - user_id (FK)
+  - type (enum: eligibility, urgent_drive, results, dispatch, general)
+  - title
+  - message
+  - is_read (boolean)
+  - action_url (nullable)
+  - created_at
+
+  HOSPITALS / FACILITIES
+  - facility_id (PK)
+  - name
+  - district
+  - region
+  - type (enum: hospital, blood_bank, clinic)
+  - efficiency_score
+  - utilization_rate
+  - status (enum: critical, low, stable)
+  - contact_info
+
+  SUPPORT_TICKETS
+  - ticket_id (PK)
+  - submitter_name
+  - submitter_email
+  - topic (enum: donor_eligibility, hospital_portal, logistics, tech_bug)
+  - description
+  - status (enum: open, in_progress, resolved)
+  - created_at
+
+================================================================================
+8. ASSUMPTIONS, CONSTRAINTS & RISKS
+================================================================================
+
+  8.1 ASSUMPTIONS
+  A-1: Users have internet connectivity to access the web platform.
+  A-2: Tanzania Ministry of Health will provide regulatory oversight
+       and data governance frameworks.
+  A-3: The system will be hosted on a Tanzania-based or compliant
+       cloud infrastructure.
+  A-4: Barcode scanners will be available at lab technician stations
+       for blood bag serial number entry.
+  A-5: Email and SMS gateways will be available for notification delivery.
+  A-6: The system will interface with existing hospital information
+       systems (HIS) where available.
+
+  8.2 CONSTRAINTS
+  C-1: Current prototype is static HTML/CSS with no backend integration.
+       Full implementation requires backend development (API, database,
+       authentication service).
+  C-2: AI predictive analytics features require ML model development
+       and historical data for training.
+  C-3: Mobile network coverage in rural Tanzanian regions may affect
+       real-time tracking features.
+  C-4: Compliance with Tanzania's data protection and medical records
+       laws is mandatory.
+  C-5: The system should support both English and Swahili interfaces
+       (current UI is primarily English with some Swahili content).
+
+  8.3 RISKS
+  R-1: Data accuracy risk: Lab results entry errors could lead to
+       unsafe blood transfusions. Mitigation: certification workflow
+       requiring supervisor approval for reactive results.
+  R-2: Adoption risk: Hospital staff may resist transitioning from
+       paper-based systems. Mitigation: comprehensive training program
+       and intuitive UI design.
+  R-3: Infrastructure risk: Power outages and internet disruptions
+       in some regions. Mitigation: offline-capable modules and
+       data synchronization on reconnection.
+  R-4: Scalability risk: Rapid growth in donor registration could
+       strain system resources. Mitigation: cloud-based scalable
+       architecture.
+  R-5: Security risk: Breach of personal health information.
+       Mitigation: encryption at rest and in transit, strict access
+       controls, regular security audits.
+
+================================================================================
+END OF DOCUMENT
+================================================================================
